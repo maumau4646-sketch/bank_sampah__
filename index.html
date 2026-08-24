@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Bank Sampah "SUKSES JAYA MANDIRI" ORW 1 Kel. Bara-baraya Selatan</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        eco: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                            950: '#052e16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- html2pdf for PDF export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; box-sizing: border-box; }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #16a34a; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #15803d; }
+
+        /* Tactile button press effect */
+        .btn-click-effect {
+            transition: transform 0.1s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .btn-click-effect:active {
+            transform: scale(0.96);
+        }
+
+        /* Fluid auto-scaling container utilities */
+        .fluid-container {
+            width: 100%;
+            max-width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Print media styles: Print only the report container and hide unnecessary UI */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #pdfReportContent, #pdfReportContent * {
+                visibility: visible;
+            }
+            #pdfReportContent {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+                padding: 15px;
+                box-shadow: none !important;
+                border: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="h-full bg-eco-50 text-slate-800 antialiased flex flex-col overflow-x-hidden">
+
+    <div id="app" class="flex-1 flex flex-col min-h-screen w-full overflow-x-hidden">
+
+        <!-- AUTHENTICATION CONTAINER (LOGIN & REGISTER) -->
+        <div id="authContainer" class="flex-1 flex items-center justify-center p-4 bg-gradient-to-br from-eco-800 via-eco-700 to-emerald-900 relative overflow-y-auto min-h-screen">
+            <!-- Background decorative elements -->
+            <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-eco-500/20 blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-emerald-400/20 blur-3xl pointer-events-none"></div>
+
+            <div class="w-full max-w-md bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl overflow-hidden border border-eco-200 z-10 transition-all duration-300 my-auto">
+                <!-- Header Banner -->
+                <div class="bg-gradient-to-r from-eco-700 to-eco-600 p-6 text-white text-center relative">
+                    <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-3 border border-white/20 shadow-inner">
+                        <i class="fa-solid fa-seedling text-3xl text-eco-200"></i>
+                    </div>
+                    <h1 class="text-xl font-bold tracking-wide" id="authCompanyName">BANK SAMPAH SUKSES JAYA MANDIRI</h1>
+                    <p class="text-xs text-eco-100 mt-1">ORW 1 Kel. Bara-baraya Selatan, Kec. Makassar</p>
+                </div>
+
+                <!-- Tabs Login / Register -->
+                <div class="flex border-b border-slate-200 bg-slate-50">
+                    <button onclick="playUIClick(); switchAuthTab('login')" id="tabLoginBtn" class="flex-1 py-3 text-sm font-semibold text-eco-700 border-b-2 border-eco-600 bg-white transition btn-click-effect">Masuk (Login)</button>
+                    <button onclick="playUIClick(); switchAuthTab('register')" id="tabRegisterBtn" class="flex-1 py-3 text-sm font-semibold text-slate-500 hover:text-eco-700 transition btn-click-effect">Daftar Nasabah</button>
+                </div>
+
+                <!-- LOGIN FORM -->
+                <div id="loginFormContainer" class="p-6 space-y-4">
+                    <div class="space-y-1">
+                        <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Username / Email</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400"><i class="fa-solid fa-user"></i></span>
+                            <input type="text" id="loginUsername" placeholder="Masukkan username (admin / nasabah)" class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-eco-500 focus:bg-white transition">
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Kata Sandi (Password)</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400"><i class="fa-solid fa-lock"></i></span>
+                            <input type="password" id="loginPassword" placeholder="••••••••" class="w-full pl-10 pr-10 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-eco-500 focus:bg-white transition">
+                            <button type="button" onclick="playUIClick(); togglePasswordVisibility('loginPassword', 'loginEyeIcon')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-eco-700 focus:outline-none">
+                                <i id="loginEyeIcon" class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button onclick="playUIClick(); handleLogin()" class="w-full bg-eco-600 hover:bg-eco-700 text-white font-semibold py-2.5 rounded-lg shadow-md hover:shadow-lg transition flex items-center justify-center space-x-2 btn-click-effect">
+                            <span>Masuk ke Sistem</span>
+                            <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- REGISTER FORM -->
+                <div id="registerFormContainer" class="p-6 space-y-4 hidden">
+                    <div class="space-y-1">
+                        <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Nama Lengkap</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400"><i class="fa-solid fa-id-card"></i></span>
+                            <input type="text" id="regFullName" placeholder="Nama sesuai KTP" class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-eco-500">
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Nomor HP / WhatsApp</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400"><i class="fa-solid fa-phone"></i></span>
+                            <input type="text" id="regPhone" placeholder="081234567890" class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-eco-500">
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Alamat (RT/RW di ORW 1)</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400"><i class="fa-solid fa-house"></i></span>
+                            <input type="text" id="regAddress" placeholder="Contoh: RT 02 / RW 01" class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-eco-500">
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Username</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400"><i class="fa-solid fa-user-plus"></i></span>
+                            <input type="text" id="regUsername" placeholder="Buat username unik" class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-eco-500">
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Kata Sandi</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400"><i class="fa-solid fa-lock"></i></span>
+                            <input type="password" id="regPassword" placeholder="••••••••" class="w-full pl-10 pr-10 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-eco-500">
+                            <button type="button" onclick="playUIClick(); togglePasswordVisibility('regPassword', 'regEyeIcon')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-eco-700">
+                                <i id="regEyeIcon" class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button onclick="playUIClick(); handleRegister()" class="w-full bg-eco-600 hover:bg-eco-700 text-white font-semibold py-2.5 rounded-lg shadow-md transition flex items-center justify-center space-x-2 btn-click-effect">
+                            <span>Daftar Akun Baru</span>
+                            <i class="fa-solid fa-check"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- MAIN APP WRAPPER (Hidden initially until login) -->
+        <div id="mainApp" class="flex-1 flex flex-col h-full hidden w-full overflow-x-hidden">
+            
+            <!-- TOP NAVBAR -->
+            <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs w-full">
+                <div class="px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+                    <div class="flex items-center space-x-2 sm:space-x-3 overflow-hidden">
+                        <button onclick="playUIClick(); toggleSidebar()" class="text-slate-500 hover:text-eco-700 md:hidden p-2 rounded-lg hover:bg-slate-100 transition btn-click-effect shrink-0">
+                            <i class="fa-solid fa-bars text-xl"></i>
+                        </button>
+                        <div class="flex items-center space-x-2 truncate">
+                            <div id="headerLogoContainer" class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-eco-600 flex items-center justify-center text-white font-bold shadow-sm shrink-0">
+                                <i class="fa-solid fa-recycle text-base sm:text-lg"></i>
+                            </div>
+                            <div class="truncate">
+                                <h2 class="text-xs sm:text-sm font-bold text-slate-900 tracking-tight leading-tight truncate" id="navCompanyName">Bank Sampah Sukses Jaya Mandiri</h2>
+                                <p class="text-[10px] sm:text-[11px] text-slate-500 font-medium truncate">ORW 1 Kel. Bara-baraya Selatan</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-2 sm:space-x-3 shrink-0">
+                        <div class="hidden sm:flex flex-col text-right">
+                            <span class="text-xs font-semibold text-slate-800" id="userDisplayName">User Name</span>
+                            <span class="text-[10px] uppercase font-bold text-eco-600 bg-eco-100 px-2 py-0.5 rounded-full inline-block mt-0.5" id="userRoleBadge">Admin</span>
+                        </div>
+                        <div class="h-8 w-px bg-slate-200 hidden sm:block"></div>
+                        <button onclick="playUIClick(); handleLogout()" class="flex items-center space-x-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition border border-rose-200 btn-click-effect">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            <span class="hidden sm:inline">Keluar</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <div class="flex-1 flex overflow-hidden relative w-full">
+                
+                <!-- SIDEBAR NAVIGATION -->
+                <aside id="sidebar" class="w-64 bg-slate-900 text-slate-300 flex-shrink-0 flex flex-col transition-all duration-300 absolute inset-y-0 left-0 z-20 md:static transform -translate-x-full md:translate-x-0 border-r border-slate-800 h-full">
+                    <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Menu Utama</span>
+                        <button onclick="playUIClick(); toggleSidebar()" class="text-slate-400 hover:text-white md:hidden">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto" id="sidebarNav">
+                        <!-- Navigation items injected dynamically by role -->
+                    </nav>
+                    <div class="p-4 border-t border-slate-800 text-center">
+                        <p class="text-[11px] text-slate-500">© 2026 Sukses Jaya Mandiri</p>
+                        <p class="text-[10px] text-eco-500 font-medium mt-0.5">Kec. Makassar, Kota Makassar</p>
+                    </div>
+                </aside>
+
+                <!-- MAIN CONTENT AREA -->
+                <main class="flex-1 bg-slate-100 overflow-y-auto p-3 sm:p-6 lg:p-8 w-full max-w-full" id="mainContentArea">
+                    <!-- Dynamic views will be rendered here -->
+                </main>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CUSTOM MODAL DIALOG -->
+    <div id="customModal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs hidden p-3 sm:p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200 transform transition-all scale-100">
+            <div id="modalHeader" class="bg-eco-600 px-5 py-3 sm:px-6 sm:py-4 text-white font-bold text-base sm:text-lg flex items-center justify-between">
+                <span id="modalTitle">Informasi</span>
+                <button onclick="playUIClick(); closeModal()" class="text-white/80 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-5 sm:p-6 max-h-[75vh] overflow-y-auto" id="modalBody">
+                <!-- Modal content -->
+            </div>
+            <div class="bg-slate-50 px-5 py-3 sm:px-6 border-t border-slate-200 flex justify-end space-x-2" id="modalFooter">
+                <button onclick="playUIClick(); closeModal()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-4 py-2 rounded-lg text-sm font-semibold transition btn-click-effect">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* SYNTHETIC UI SOUND EFFECTS (Web Audio API) */
+        function playUIClick() {
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) return;
+                const audioCtx = new AudioContext();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(450, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(750, audioCtx.currentTime + 0.04);
+                
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.04);
+            } catch (e) {
+                // Audio blocked or unsupported
+            }
+        }
+
+        const DEFAULT_SETTINGS = {
+            companyName: 'BANK SAMPAH "SUKSES JAYA MANDIRI"',
+            location: 'ORW 1 Kel. Bara-baraya Selatan, Kec. Makassar',
+            logoUrl: '',
+            signatureUrl: '', // TTD Ketua ORW 1
+            adminSignatureUrl: '', // TTD Pengelola / Admin Bank Sampah
+            adminPass: 'admin123',
+            nasabahPass: 'budi123'
+        };
+
+        let appSettings = JSON.parse(localStorage.getItem('bs_settings')) || DEFAULT_SETTINGS;
+
+        let currentUser = null; // { username, role: 'admin'|'nasabah', name, phone, address, balance }
+
+        const DEFAULT_ORG = [
+            { id: '1', level: 'Pembina', title: 'Lurah Bara-baraya Selatan', name: 'Bapak Kepala Kelurahan' },
+            { id: '2', level: 'Penanggung Jawab / Ketua ORW 1', title: 'H. Muh. Yusran, S.Sos', name: 'Ketua ORW 1' },
+            { id: '3', level: 'Direktur / Ketua Bank Sampah', title: 'Dra. Hj. Nurhayati', name: 'Pengelola Utama Sukses Jaya Mandiri' },
+            { id: '4', level: 'Sekretaris', title: 'Andi Mawar, S.Pd', name: 'Administrasi & Pencatatan' },
+            { id: '5', level: 'Bendahara', title: 'St. Aminah, SE', name: 'Keuangan & Tabungan' },
+            { id: '6', level: 'Seksi Pengumpulan', title: 'Muh. Ali', name: 'Penimbangan & Pemilahan' },
+            { id: '7', level: 'Seksi Pemasaran', title: 'Rustam Effendi', name: 'Pengepul & Mitra Daur Ulang' },
+            { id: '8', level: 'Seksi Edukasi Warga', title: 'Suryani, S.Kep', name: 'Sosialisasi 3R & Lingkungan' }
+        ];
+
+        let orgStructure = JSON.parse(localStorage.getItem('bs_org_structure')) || DEFAULT_ORG;
+
+        let wasteCategories = JSON.parse(localStorage.getItem('bs_waste_categories')) || [
+            { name: 'Plastik Botol / Gelas', price: 4500 },
+            { name: 'Kertas / Kardus / Buku', price: 3000 },
+            { name: 'Besi / Logam / Seng', price: 7000 },
+            { name: 'Minyak Jelantah', price: 10000 },
+            { name: 'Botol Kaca / Beling', price: 2000 },
+            { name: 'Organik / Kompos', price: 1000 }
+        ];
+
+        let nasabahList = JSON.parse(localStorage.getItem('bs_nasabah')) || [
+            { id: 'N001', name: 'Budi Santoso', username: 'budi', password: 'budi123', phone: '081234567891', address: 'RT 01 / RW 01', balance: 145000, totalWaste: 38.5 },
+            { id: 'N002', name: 'Siti Aminah', username: 'siti', password: 'siti123', phone: '081345678902', address: 'RT 02 / RW 01', balance: 210000, totalWaste: 54.0 },
+            { id: 'N003', name: 'Ahmad Dahlan', username: 'ahmad', password: 'ahmad123', phone: '082156789012', address: 'RT 03 / RW 01', balance: 85000, totalWaste: 22.0 }
+        ];
+
+        let transactions = JSON.parse(localStorage.getItem('bs_transactions')) || [
+            { id: 'TRX-101', date: '2026-08-20 09:30', nasabahId: 'N001', nasabahName: 'Budi Santoso', type: 'Setoran', category: 'Plastik Botol', weight: 15, pricePerKg: 4000, total: 60000, status: 'Selesai' },
+            { id: 'TRX-102', date: '2026-08-21 10:15', nasabahId: 'N002', nasabahName: 'Siti Aminah', type: 'Setoran', category: 'Kertas / Kardus', weight: 25, pricePerKg: 3000, total: 75000, status: 'Selesai' },
+            { id: 'TRX-103', date: '2026-08-22 14:00', nasabahId: 'N001', nasabahName: 'Budi Santoso', type: 'Penarikan', category: 'Tarik Tunai', weight: 0, pricePerKg: 0, total: 50000, status: 'Disetujui' }
+        ];
+
+        let currentActiveView = 'dashboard';
+
+        /* Save to localStorage */
+        function saveData() {
+            localStorage.setItem('bs_settings', JSON.stringify(appSettings));
+            localStorage.setItem('bs_nasabah', JSON.stringify(nasabahList));
+            localStorage.setItem('bs_transactions', JSON.stringify(transactions));
+            localStorage.setItem('bs_org_structure', JSON.stringify(orgStructure));
+            localStorage.setItem('bs_waste_categories', JSON.stringify(wasteCategories));
+        }
+
+        function switchAuthTab(tab) {
+            const loginBtn = document.getElementById('tabLoginBtn');
+            const regBtn = document.getElementById('tabRegisterBtn');
+            const loginForm = document.getElementById('loginFormContainer');
+            const regForm = document.getElementById('registerFormContainer');
+
+            if (tab === 'login') {
+                loginBtn.className = "flex-1 py-3 text-sm font-semibold text-eco-700 border-b-2 border-eco-600 bg-white transition btn-click-effect";
+                regBtn.className = "flex-1 py-3 text-sm font-semibold text-slate-500 hover:text-eco-700 transition btn-click-effect";
+                loginForm.classList.remove('hidden');
+                regForm.classList.add('hidden');
+            } else {
+                regBtn.className = "flex-1 py-3 text-sm font-semibold text-eco-700 border-b-2 border-eco-600 bg-white transition btn-click-effect";
+                loginBtn.className = "flex-1 py-3 text-sm font-semibold text-slate-500 hover:text-eco-700 transition btn-click-effect";
+                regForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+            }
+        }
+
+        function togglePasswordVisibility(inputId, iconId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(iconId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fa-solid fa-eye-slash text-eco-600';
+            } else {
+                input.type = 'password';
+                icon.className = 'fa-solid fa-eye';
+            }
+        }
+
+        function handleLogin() {
+            const usernameInput = document.getElementById('loginUsername').value.trim();
+            const passwordInput = document.getElementById('loginPassword').value.trim();
+
+            if (!usernameInput || !passwordInput) {
+                showCustomModal('Peringatan', 'Username dan Password wajib diisi!', 'error');
+                return;
+            }
+
+            // Check Admin
+            if (usernameInput === 'admin' && passwordInput === appSettings.adminPass) {
+                currentUser = { username: 'admin', role: 'admin', name: 'Administrator Bank Sampah' };
+                startAppSession();
+                return;
+            }
+
+            // Check Nasabah
+            const foundNasabah = nasabahList.find(n => n.username === usernameInput && n.password === passwordInput);
+            if (foundNasabah) {
+                currentUser = { ...foundNasabah, role: 'nasabah' };
+                startAppSession();
+                return;
+            }
+
+            showCustomModal('Login Gagal', 'Username atau Kata Sandi yang Anda masukkan salah.', 'error');
+        }
+
+        function handleRegister() {
+            const name = document.getElementById('regFullName').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+            const address = document.getElementById('regAddress').value.trim();
+            const username = document.getElementById('regUsername').value.trim();
+            const password = document.getElementById('regPassword').value.trim();
+
+            if (!name || !phone || !address || !username || !password) {
+                showCustomModal('Peringatan', 'Semua kolom pada form pendaftaran wajib diisi!', 'error');
+                return;
+            }
+
+            if (nasabahList.some(n => n.username === username) || username === 'admin') {
+                showCustomModal('Peringatan', 'Username sudah digunakan, silakan pilih yang lain.', 'error');
+                return;
+            }
+
+            const newNasabah = {
+                id: 'N00' + (nasabahList.length + 1),
+                name,
+                username,
+                password,
+                phone,
+                address,
+                balance: 0,
+                totalWaste: 0
+            };
+
+            nasabahList.push(newNasabah);
+            saveData();
+
+            // Clear registration form inputs completely
+            document.getElementById('regFullName').value = '';
+            document.getElementById('regPhone').value = '';
+            document.getElementById('regAddress').value = '';
+            document.getElementById('regUsername').value = '';
+            document.getElementById('regPassword').value = '';
+
+            showCustomModal('Pendaftaran Berhasil', `Akun atas nama ${name} berhasil dibuat! Silakan masuk menggunakan username dan sandi Anda.`, 'success');
+            switchAuthTab('login');
+            document.getElementById('loginUsername').value = username;
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            document.getElementById('authContainer').classList.remove('hidden');
+            document.getElementById('mainApp').classList.add('hidden');
+            document.getElementById('loginUsername').value = '';
+            document.getElementById('loginPassword').value = '';
+        }
+
+        function startAppSession() {
+            document.getElementById('authContainer').classList.add('hidden');
+            document.getElementById('mainApp').classList.remove('hidden');
+
+            document.getElementById('userDisplayName').innerText = currentUser.name;
+            document.getElementById('userRoleBadge').innerText = currentUser.role === 'admin' ? 'Administrator' : 'Nasabah';
+            document.getElementById('navCompanyName').innerText = appSettings.companyName;
+            document.getElementById('authCompanyName').innerText = appSettings.companyName;
+
+            renderSidebar();
+            navigate('dashboard');
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('-translate-x-full');
+        }
+
+        function renderSidebar() {
+            const nav = document.getElementById('sidebarNav');
+            let html = '';
+
+            const menuAdmin = [
+                { id: 'dashboard', label: 'Dashboard', icon: 'fa-chart-pie' },
+                { id: 'setoran', label: 'Input Setoran Sampah', icon: 'fa-scale-balanced' },
+                { id: 'nasabah', label: 'Manajemen Nasabah', icon: 'fa-users' },
+                { id: 'transaksi', label: 'Riwayat Transaksi', icon: 'fa-receipt' },
+                { id: 'laporan', label: 'Laporan & Cetak PDF', icon: 'fa-file-pdf' },
+                { id: 'struktur', label: 'Bagan Struktur Organisasi', icon: 'fa-sitemap' },
+                { id: 'kelola_struktur', label: 'Kelola Struktur Organisasi', icon: 'fa-pen-to-square' },
+                { id: 'pengaturan', label: 'Pengaturan Perusahaan', icon: 'fa-gears' }
+            ];
+
+            const menuNasabah = [
+                { id: 'dashboard', label: 'Dashboard Saya', icon: 'fa-house' },
+                { id: 'setoran_saya', label: 'Riwayat Setoran', icon: 'fa-clock-rotate-left' },
+                { id: 'tarik_saldo', label: 'Pengajuan Penarikan', icon: 'fa-wallet' },
+                { id: 'struktur', label: 'Struktur Organisasi', icon: 'fa-sitemap' },
+                { id: 'pengaturan_nasabah', label: 'Ganti Kata Sandi', icon: 'fa-key' }
+            ];
+
+            const activeMenu = currentUser.role === 'admin' ? menuAdmin : menuNasabah;
+
+            activeMenu.forEach(item => {
+                const isActive = currentActiveView === item.id;
+                const activeClass = isActive ? 'bg-eco-600 text-white shadow-md' : 'text-slate-300 hover:bg-slate-800 hover:text-white';
+                html += `
+                    <button onclick="playUIClick(); navigate('${item.id}')" class="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${activeClass} btn-click-effect">
+                        <i class="fa-solid ${item.icon} w-6 text-center shrink-0"></i>
+                        <span class="text-left">${item.label}</span>
+                    </button>
+                `;
+            });
+
+            nav.innerHTML = html;
+        }
+
+        function navigate(viewId) {
+            currentActiveView = viewId;
+            renderSidebar();
+            const contentArea = document.getElementById('mainContentArea');
+
+            // Close mobile sidebar if open
+            if(window.innerWidth < 768) {
+                document.getElementById('sidebar').classList.add('-translate-x-full');
+            }
+
+            if (currentUser.role === 'admin') {
+                if (viewId === 'dashboard') renderAdminDashboard(contentArea);
+                else if (viewId === 'setoran') renderAdminSetoran(contentArea);
+                else if (viewId === 'nasabah') renderAdminNasabah(contentArea);
+                else if (viewId === 'transaksi') renderAdminTransaksi(contentArea);
+                else if (viewId === 'laporan') renderAdminLaporan(contentArea);
+                else if (viewId === 'struktur') renderStrukturOrganisasi(contentArea);
+                else if (viewId === 'kelola_struktur') renderKelolaStruktur(contentArea);
+                else if (viewId === 'pengaturan') renderPengaturanAdmin(contentArea);
+            } else {
+                if (viewId === 'dashboard') renderNasabahDashboard(contentArea);
+                else if (viewId === 'setoran_saya') renderNasabahSetoran(contentArea);
+                else if (viewId === 'tarik_saldo') renderNasabahTarik(contentArea);
+                else if (viewId === 'struktur') renderStrukturOrganisasi(contentArea);
+                else if (viewId === 'pengaturan_nasabah') renderPengaturanNasabah(contentArea);
+            }
+        }
+
+        function renderAdminDashboard(container) {
+            const totalNasabah = nasabahList.length;
+            const totalBerat = nasabahList.reduce((acc, n) => acc + (n.totalWaste || 0), 0).toFixed(1);
+            const totalSaldo = nasabahList.reduce((acc, n) => acc + (n.balance || 0), 0);
+            const totalTrx = transactions.length;
+
+            container.innerHTML = `
+                <div class="space-y-6 max-w-7xl mx-auto">
+                    <!-- Welcome Card -->
+                    <div class="bg-gradient-to-r from-eco-700 to-emerald-800 rounded-2xl p-5 sm:p-6 text-white shadow-lg flex flex-col md:flex-row items-center justify-between gap-4">
+                        <div>
+                            <span class="bg-eco-500/45 text-eco-100 text-xs font-semibold px-3 py-1 rounded-full border border-eco-400/30">Panel Administrator</span>
+                            <h1 class="text-xl sm:text-2xl font-bold mt-2">${appSettings.companyName}</h1>
+                            <p class="text-xs text-eco-100 mt-1"><i class="fa-solid fa-location-dot mr-1"></i> ${appSettings.location}</p>
+                        </div>
+                        <div class="flex items-center space-x-3 bg-white/10 p-4 rounded-xl backdrop-blur-sm border border-white/20 w-full md:w-auto">
+                            <div class="w-12 h-12 bg-white text-eco-700 rounded-xl flex items-center justify-center font-bold text-xl shadow shrink-0">
+                                <i class="fa-solid fa-earth-asia"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-eco-200">Status Sistem</p>
+                                <p class="text-sm font-bold text-white flex items-center"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block mr-1.5 animate-pulse"></span> Online & Aktif</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Statistics Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-xs border border-slate-200 flex items-center space-x-4">
+                            <div class="w-12 h-12 rounded-xl bg-eco-100 text-eco-700 flex items-center justify-center text-xl font-bold shrink-0">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Total Nasabah</p>
+                                <h3 class="text-xl sm:text-2xl font-bold text-slate-800 mt-0.5">${totalNasabah} <span class="text-xs font-normal text-slate-500">Orang</span></h3>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-xs border border-slate-200 flex items-center space-x-4">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl font-bold shrink-0">
+                                <i class="fa-solid fa-scale-balanced"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Total Sampah</p>
+                                <h3 class="text-xl sm:text-2xl font-bold text-slate-800 mt-0.5">${totalBerat} <span class="text-xs font-normal text-slate-500">Kg</span></h3>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-xs border border-slate-200 flex items-center space-x-4">
+                            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl font-bold shrink-0">
+                                <i class="fa-solid fa-wallet"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Total Saldo Nasabah</p>
+                                <h3 class="text-lg sm:text-xl font-bold text-slate-800 mt-0.5">Rp ${totalSaldo.toLocaleString('id-ID')}</h3>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-xs border border-slate-200 flex items-center space-x-4">
+                            <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl font-bold shrink-0">
+                                <i class="fa-solid fa-receipt"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Total Transaksi</p>
+                                <h3 class="text-xl sm:text-2xl font-bold text-slate-800 mt-0.5">${totalTrx} <span class="text-xs font-normal text-slate-500">Trx</span></h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Transactions & Quick Actions -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-2 bg-white rounded-2xl p-4 sm:p-6 shadow-xs border border-slate-200">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="font-bold text-slate-800 text-base">Transaksi Terbaru</h3>
+                                <button onclick="playUIClick(); navigate('transaksi')" class="text-xs font-semibold text-eco-600 hover:text-eco-800">Lihat Semua →</button>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                    <thead>
+                                        <tr class="border-b border-slate-200 text-slate-400 font-semibold text-[11px] sm:text-xs">
+                                            <th class="py-2.5 px-3">ID / Tanggal</th>
+                                            <th class="py-2.5 px-3">Nasabah</th>
+                                            <th class="py-2.5 px-3">Jenis</th>
+                                            <th class="py-2.5 px-3 text-right">Jumlah</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100">
+                                        ${transactions.slice(0, 5).map(t => `
+                                            <tr class="hover:bg-slate-50">
+                                                <td class="py-3 px-3">
+                                                    <p class="font-bold text-slate-800">${t.id}</p>
+                                                    <p class="text-[10px] sm:text-[11px] text-slate-400">${t.date}</p>
+                                                </td>
+                                                <td class="py-3 px-3 font-medium text-slate-700">${t.nasabahName}</td>
+                                                <td class="py-3 px-3">
+                                                    <span class="px-2 py-0.5 text-[10px] sm:text-xs font-semibold rounded-full ${t.type === 'Setoran' ? 'bg-eco-100 text-eco-800' : 'bg-amber-100 text-amber-800'}">${t.type} (${t.category})</span>
+                                                </td>
+                                                <td class="py-3 px-3 text-right font-bold ${t.type === 'Setoran' ? 'text-eco-600' : 'text-rose-600'}">
+                                                    ${t.type === 'Setoran' ? '+' : '-'}Rp ${t.total.toLocaleString('id-ID')}
+                                                </td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Quick Action Panel -->
+                        <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-xs border border-slate-200 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-bold text-slate-800 text-base mb-3">Aksi Cepat Admin</h3>
+                                <p class="text-xs text-slate-500 mb-4">Kelola operasional bank sampah dengan cepat melalui menu pintasan berikut.</p>
+                                <div class="space-y-2.5">
+                                    <button onclick="playUIClick(); navigate('setoran')" class="w-full flex items-center justify-between p-3 rounded-xl bg-eco-50 hover:bg-eco-100 text-eco-800 font-semibold text-xs sm:text-sm transition border border-eco-200 btn-click-effect">
+                                        <span class="flex items-center space-x-2"><i class="fa-solid fa-plus-circle text-eco-600"></i><span>Input Setoran Baru</span></span>
+                                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                                    </button>
+                                    <button onclick="playUIClick(); navigate('nasabah')" class="w-full flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-800 font-semibold text-xs sm:text-sm transition border border-slate-200 btn-click-effect">
+                                        <span class="flex items-center space-x-2"><i class="fa-solid fa-user-plus text-slate-600"></i><span>Tambah Nasabah</span></span>
+                                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                                    </button>
+                                    <button onclick="playUIClick(); navigate('laporan')" class="w-full flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-800 font-semibold text-xs sm:text-sm transition border border-slate-200 btn-click-effect">
+                                        <span class="flex items-center space-x-2"><i class="fa-solid fa-print text-slate-600"></i><span>Cetak Laporan PDF</span></span>
+                                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-slate-100 bg-eco-50/50 p-3 rounded-xl">
+                                <p class="text-[11px] text-slate-600 font-medium">💡 Tip: Pastikan selalu memperbarui harga sampah pada menu pengaturan jika ada fluktuasi pasar.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderAdminSetoran(container) {
+            container.innerHTML = `
+                <div class="max-w-3xl mx-auto space-y-6">
+                    <div class="bg-white p-4 sm:p-6 rounded-2xl shadow-xs border border-slate-200">
+                        <div class="flex items-center space-x-3 pb-4 border-b border-slate-100 mb-6">
+                            <div class="w-10 h-10 rounded-xl bg-eco-100 text-eco-700 flex items-center justify-center font-bold shrink-0">
+                                <i class="fa-solid fa-scale-balanced"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-base sm:text-lg font-bold text-slate-800">Form Input Setoran Sampah Nasabah</h2>
+                                <p class="text-xs text-slate-500">Catat setoran sampah dari nasabah ORW 1 Kel. Bara-baraya Selatan</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Pilih Nasabah</label>
+                                <select id="setoranNasabah" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-eco-500 focus:bg-white transition">
+                                    <option value="">-- Pilih Nasabah --</option>
+                                    ${nasabahList.map(n => `<option value="${n.id}">${n.name} (${n.address})</option>`).join('')}
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Jenis Sampah</label>
+                                <select id="setoranKategori" onchange="handleSetoranKategoriChange()" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-eco-500 focus:bg-white transition">
+                                    <option value="">-- Pilih Jenis Sampah --</option>
+                                    ${wasteCategories.map((w, idx) => `<option value="${idx}">${w.name} (Est. Rp ${w.price.toLocaleString('id-ID')}/kg)</option>`).join('')}
+                                    <option value="custom">+ Input Jenis Sampah Lainnya (Manual)</option>
+                                </select>
+                            </div>
+
+                            <div id="customKategoriWrapper" class="hidden">
+                                <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Nama Jenis Sampah Manual</label>
+                                <input type="text" id="setoranCustomKategori" placeholder="Contoh: Plastik Alumunium / Kardus Khusus" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-eco-500 focus:bg-white transition">
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Berat (Kg)</label>
+                                    <input type="number" step="0.1" id="setoranBerat" oninput="calculateTotal()" placeholder="Contoh: 5.5" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-eco-500 focus:bg-white transition">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Harga per Kg (Rp)</label>
+                                    <input type="number" id="setoranHarga" oninput="calculateTotal()" placeholder="0" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-eco-500 focus:bg-white transition">
+                                </div>
+                            </div>
+
+                            <div class="p-4 bg-eco-50 rounded-xl border border-eco-200 flex items-center justify-between">
+                                <span class="text-xs sm:text-sm font-semibold text-eco-900">Total Nilai Saldo Ditambahkan:</span>
+                                <span class="text-base sm:text-xl font-bold text-eco-700" id="setoranTotalText">Rp 0</span>
+                            </div>
+
+                            <div class="pt-4">
+                                <button onclick="playUIClick(); processSetoranSampah()" class="w-full bg-eco-600 hover:bg-eco-700 text-white font-semibold py-3 rounded-xl shadow-md transition flex items-center justify-center space-x-2 btn-click-effect text-sm">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    <span>Simpan & Tambahkan ke Saldo Nasabah</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleSetoranKategoriChange() {
+            const val = document.getElementById('setoranKategori').value;
+            const customWrapper = document.getElementById('customKategoriWrapper');
+            if (val === 'custom') {
+                customWrapper.classList.remove('hidden');
+                document.getElementById('setoranHarga').value = '';
+                calculateTotal();
+            } else {
+                customWrapper.classList.add('hidden');
+                if (val !== "") {
+                    document.getElementById('setoranHarga').value = wasteCategories[val].price;
+                    calculateTotal();
+                } else {
+                    document.getElementById('setoranHarga').value = '';
+                    calculateTotal();
+                }
+            }
+        }
+
+        function calculateTotal() {
+            const berat = parseFloat(document.getElementById('setoranBerat').value) || 0;
+            const harga = parseFloat(document.getElementById('setoranHarga').value) || 0;
+            const total = berat * harga;
+            document.getElementById('setoranTotalText').innerText = `Rp ${total.toLocaleString('id-ID')}`;
+        }
+
+        function processSetoranSampah() {
+            const nasabahId = document.getElementById('setoranNasabah').value;
+            const katSelect = document.getElementById('setoranKategori').value;
+            const berat = parseFloat(document.getElementById('setoranBerat').value) || 0;
+            const harga = parseFloat(document.getElementById('setoranHarga').value) || 0;
+
+            if (!nasabahId || katSelect === "" || berat <= 0 || harga <= 0) {
+                showCustomModal('Peringatan', 'Harap lengkapi seluruh form setoran dengan benar!', 'error');
+                return;
+            }
+
+            let categoryName = '';
+            if (katSelect === 'custom') {
+                categoryName = document.getElementById('setoranCustomKategori').value.trim();
+                if (!categoryName) {
+                    showCustomModal('Peringatan', 'Harap masukkan nama jenis sampah manual!', 'error');
+                    return;
+                }
+                if (!wasteCategories.some(w => w.name.toLowerCase() === categoryName.toLowerCase())) {
+                    wasteCategories.push({ name: categoryName, price: harga });
+                }
+            } else {
+                categoryName = wasteCategories[katSelect].name;
+            }
+
+            const nasabah = nasabahList.find(n => n.id === nasabahId);
+            const total = berat * harga;
+
+            nasabah.balance += total;
+            nasabah.totalWaste = (nasabah.totalWaste || 0) + berat;
+
+            const newTrx = {
+                id: 'TRX-' + (100 + transactions.length + 1),
+                date: new Date().toISOString().slice(0, 16).replace('T', ' '),
+                nasabahId: nasabah.id,
+                nasabahName: nasabah.name,
+                type: 'Setoran',
+                category: categoryName,
+                weight: berat,
+                pricePerKg: harga,
+                total: total,
+                status: 'Selesai'
+            };
+
+            transactions.unshift(newTrx);
+            saveData();
+
+            showCustomModal('Berhasil', `Setoran sampah dari ${nasabah.name} sebesar ${berat} Kg (${categoryName}) berhasil disimpan! Saldo bertambah Rp ${total.toLocaleString('id-ID')}.`, 'success');
+            navigate('setoran');
+        }
+
+        function renderAdminNasabah(container) {
+            container.innerHTML = `
+                <div class="space-y-6 max-w-7xl mx-auto">
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white p-4 sm:p-6 rounded-2xl shadow-xs border border-slate-200">
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-bold text-slate-800">Manajemen Nasabah Bank Sampah</h2>
+                            <p class="text-xs text-slate-500 mt-0.5">Daftar warga ORW 1 Kel. Bara-baraya Selatan yang terdaftar sebagai nasabah</p>
+                        </div>
+                        <button onclick="playUIClick(); openAddNasabahModal()" class="bg-eco-600 hover:bg-eco-700 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold shadow transition flex items-center space-x-2 shrink-0 btn-click-effect">
+                            <i class="fa-solid fa-user-plus"></i>
+                            <span>Tambah Nasabah Baru</span>
+                        </button>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-xs border border-slate-200 overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 font-semibold text-[11px] sm:text-xs">
+                                        <th class="py-2.5 px-3 sm:py-3 sm:px-4">ID / Nama</th>
+                                        <th class="py-2.5 px-3 sm:py-3 sm:px-4">Alamat (RT/RW)</th>
+                                        <th class="py-2.5 px-3 sm:py-3 sm:px-4">No. HP / WA</th>
+                                        <th class="py-2.5 px-3 sm:py-3 sm:px-4 text-center">Total Sampah</th>
+                                        <th class="py-2.5 px-3 sm:py-3 sm:px-4 text-right">Saldo Tabungan</th>
+                                        <th class="py-2.5 px-3 sm:py-3 sm:px-4 text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    ${nasabahList.map(n => `
+                                        <tr class="hover:bg-slate-50">
+                                            <td class="py-3 px-3 sm:py-3.5 sm:px-4">
+                                                <p class="font-bold text-slate-800 text-xs sm:text-sm">${n.name}</p>
+                                                <p class="text-[10px] sm:text-xs text-slate-400">ID: ${n.id} | User: ${n.username}</p>
+                                            </td>
+                                            <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-slate-600 font-medium text-xs sm:text-sm">${n.address}</td>
+                                            <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-slate-600 text-xs sm:text-sm">${n.phone}</td>
+                                            <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-center font-semibold text-eco-700 text-xs sm:text-sm">${n.totalWaste || 0} Kg</td>
+                                            <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-right font-bold text-slate-900 text-xs sm:text-sm">Rp ${(n.balance || 0).toLocaleString('id-ID')}</td>
+                                            <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-center">
+                                                <button onclick="playUIClick(); deleteNasabah('${n.id}')" class="text-rose-600 hover:text-rose-800 bg-rose-50 hover:bg-rose-100 p-2 rounded-lg transition" title="Hapus Nasabah">
+                                                    <i class="fa-solid fa-trash-can text-xs"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openAddNasabahModal() {
+            const bodyHtml = `
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap</label>
+                        <input type="text" id="modalRegName" class="w-full p-2.5 border border-slate-300 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Alamat (RT/RW)</label>
+                        <input type="text" id="modalRegAddress" class="w-full p-2.5 border border-slate-300 rounded-lg text-sm" placeholder="RT 01 / RW 01">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">No. HP / WA</label>
+                        <input type="text" id="modalRegPhone" class="w-full p-2.5 border border-slate-300 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Username</label>
+                        <input type="text" id="modalRegUser" class="w-full p-2.5 border border-slate-300 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
+                        <input type="password" id="modalRegPass" class="w-full p-2.5 border border-slate-300 rounded-lg text-sm">
+                    </div>
+                    <button onclick="playUIClick(); submitAddNasabahModal()" class="w-full bg-eco-600 hover:bg-eco-700 text-white py-2.5 rounded-lg font-semibold text-sm mt-4 btn-click-effect">Simpan Nasabah</button>
+                </div>
+            `;
+            showCustomModal('Tambah Nasabah Baru', bodyHtml, 'form');
+        }
+
+        function submitAddNasabahModal() {
+            const name = document.getElementById('modalRegName').value.trim();
+            const address = document.getElementById('modalRegAddress').value.trim();
+            const phone = document.getElementById('modalRegPhone').value.trim();
+            const username = document.getElementById('modalRegUser').value.trim();
+            const password = document.getElementById('modalRegPass').value.trim();
+
+            if (!name || !address || !phone || !username || !password) {
+                alert('Semua field wajib diisi!');
+                return;
+            }
+
+            nasabahList.push({
+                id: 'N00' + (nasabahList.length + 1),
+                name, address, phone, username, password, balance: 0, totalWaste: 0
+            });
+            saveData();
+            closeModal();
+            navigate('nasabah');
+        }
+
+        function deleteNasabah(id) {
+            nasabahList = nasabahList.filter(n => n.id !== id);
+            saveData();
+            navigate('nasabah');
+        }
+
+        function renderAdminTransaksi(container) {
+            container.innerHTML = `
+                <div class="space-y-6 max-w-7xl mx-auto">
+                    <div class="bg-white p-4 sm:p-6 rounded-2xl shadow-xs border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-bold text-slate-800">Riwayat Seluruh Transaksi</h2>
+                            <p class="text-xs text-slate-500">Catatan masuk dan keluar saldo nasabah Bank Sampah Sukses Jaya Mandiri</p>
+                        </div>
+                        <button onclick="playUIClick(); navigate('laporan')" class="bg-slate-800 hover:bg-slate-900 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center space-x-2 shrink-0 btn-click-effect">
+                            <i class="fa-solid fa-file-arrow-down"></i>
+                            <span>Unduh Laporan</span>
+                        </button>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-xs border border-slate-200 overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 font-semibold text-[11px] sm:text-xs">
+                                        <th class="py-2.5 px-3 sm:py-3 sm:px-4">ID & Waktu</th>
+                                        <th class="py-2.5 px-3 sm:py-3 sm:px-4">Nasabah</th>
+                                        <th class="py-2.5 px-3 sm:py-3 sm:px-4">Tipe Transaksi</th>
+                                        <th class="py-2.5 px-3 sm:py-3 sm:px-4">Keterangan / Berat</th>
+                                        <th class="py-2.5 px-3 sm:py-3 sm:px-4 text-right">Nominal (Rp)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    ${transactions.map(t => `
+                                        <tr class="hover:bg-slate-50">
+                                            <td class="py-3 px-3 sm:py-3.5 sm:px-4">
+                                                <p class="font-bold text-slate-800 text-xs sm:text-sm">${t.id}</p>
+                                                <p class="text-[10px] sm:text-xs text-slate-400">${t.date}</p>
+                                            </td>
+                                            <td class="py-3 px-3 sm:py-3.5 sm:px-4 font-semibold text-slate-700 text-xs sm:text-sm">${t.nasabahName}</td>
+                                            <td class="py-3 px-3 sm:py-3.5 sm:px-4">
+                                                <span class="px-2.5 py-1 text-[10px] sm:text-xs font-semibold rounded-full ${t.type === 'Setoran' ? 'bg-eco-100 text-eco-800' : 'bg-amber-100 text-amber-800'}">${t.type}</span>
+                                            </td>
+                                            <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-slate-600 text-xs sm:text-sm">
+                                                ${t.category} ${t.weight > 0 ? `(${t.weight} Kg @Rp ${t.pricePerKg.toLocaleString('id-ID')})` : ''}
+                                            </td>
+                                            <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-right font-bold text-xs sm:text-sm ${t.type === 'Setoran' ? 'text-eco-600' : 'text-rose-600'}">
+                                                ${t.type === 'Setoran' ? '+' : '-'}Rp ${t.total.toLocaleString('id-ID')}
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderAdminLaporan(container) {
+            container.innerHTML = `
+                <div class="space-y-6 max-w-5xl mx-auto">
+                    <div class="bg-white p-4 sm:p-6 rounded-2xl shadow-xs border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-bold text-slate-800">Cetak & Download Laporan PDF</h2>
+                            <p class="text-xs text-slate-500">Pratinjau dokumen resmi laporan bank sampah siap cetak</p>
+                        </div>
+                        <div class="flex space-x-3 w-full sm:w-auto">
+                            <button onclick="playUIClick(); window.print()" class="flex-1 sm:flex-none bg-slate-800 hover:bg-slate-900 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center space-x-2 btn-click-effect">
+                                <i class="fa-solid fa-print"></i>
+                                <span>Cetak Laporan</span>
+                            </button>
+                            <button onclick="playUIClick(); downloadPDF()" class="flex-1 sm:flex-none bg-eco-600 hover:bg-eco-700 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold shadow transition flex items-center justify-center space-x-2 btn-click-effect">
+                                <i class="fa-solid fa-file-arrow-down"></i>
+                                <span>Download PDF</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- UPLOAD TTD INSTANT CARD -->
+                    <div class="bg-white p-4 sm:p-5 rounded-xl shadow-xs border border-slate-200 space-y-4">
+                        <div class="flex items-center space-x-3 pb-3 border-b border-slate-100">
+                            <div class="w-10 h-10 rounded-lg bg-eco-100 text-eco-700 flex items-center justify-center font-bold shrink-0">
+                                <i class="fa-solid fa-file-signature"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-xs sm:text-sm">Upload / Ganti Tanda Tangan Digital Pengesahan</h4>
+                                <p class="text-[11px] text-slate-500">Pilih gambar TTD untuk disematkan langsung pada laporan cetak & PDF</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- TTD Ketua ORW 1 -->
+                            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 flex flex-col space-y-2">
+                                <label class="text-xs font-bold text-slate-700">1. TTD Ketua ORW 1</label>
+                                <div class="flex items-center space-x-2">
+                                    <input type="file" accept="image/*" onchange="handleReportSigUpload(this, 'orw')" class="w-full p-1.5 bg-white border border-slate-300 rounded-lg text-xs file:mr-2 file:py-1 file:px-2 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-eco-50 file:text-eco-700 hover:file:bg-eco-100">
+                                    ${appSettings.signatureUrl ? `<img src="${appSettings.signatureUrl}" class="h-8 object-contain border border-slate-200 rounded p-0.5 bg-white shrink-0" title="TTD Ketua ORW 1">` : ''}
+                                </div>
+                            </div>
+
+                            <!-- TTD Pengelola Bank Sampah -->
+                            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 flex flex-col space-y-2">
+                                <label class="text-xs font-bold text-slate-700">2. TTD Pengelola Bank Sampah</label>
+                                <div class="flex items-center space-x-2">
+                                    <input type="file" accept="image/*" onchange="handleReportSigUpload(this, 'admin')" class="w-full p-1.5 bg-white border border-slate-300 rounded-lg text-xs file:mr-2 file:py-1 file:px-2 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-eco-50 file:text-eco-700 hover:file:bg-eco-100">
+                                    ${appSettings.adminSignatureUrl ? `<img src="${appSettings.adminSignatureUrl}" class="h-8 object-contain border border-slate-200 rounded p-0.5 bg-white shrink-0" title="TTD Pengelola">` : ''}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PRINTABLE REPORT DOCUMENT -->
+                    <div id="pdfReportContent" class="bg-white p-4 sm:p-8 rounded-2xl shadow-lg border border-slate-200 space-y-6 text-slate-800 overflow-x-auto">
+                        <!-- Report Header -->
+                        <div class="border-b-2 border-eco-600 pb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                            <div class="flex items-center space-x-3 sm:space-x-4">
+                                <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-xl bg-eco-700 text-white flex items-center justify-center font-bold text-xl sm:text-2xl shrink-0">
+                                    <i class="fa-solid fa-recycle"></i>
+                                </div>
+                                <div>
+                                    <h1 class="text-base sm:text-xl font-extrabold text-slate-900 tracking-wide">${appSettings.companyName}</h1>
+                                    <p class="text-[11px] sm:text-xs text-slate-600 font-medium">ORW 1 Kelurahan Bara-baraya Selatan, Kecamatan Makassar</p>
+                                    <p class="text-[11px] text-slate-500">Kota Makassar, Sulawesi Selatan</p>
+                                </div>
+                            </div>
+                            <div class="text-left sm:text-right">
+                                <p class="text-[11px] sm:text-xs font-bold text-eco-700 uppercase">Laporan Resmi Bank Sampah</p>
+                                <p class="text-[10px] sm:text-[11px] text-slate-500">Tanggal Cetak: ${new Date().toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'})}</p>
+                            </div>
+                        </div>
+
+                        <!-- Summary Boxes -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+                            <div class="p-3.5 bg-eco-50 rounded-xl border border-eco-200">
+                                <p class="text-[10px] sm:text-[11px] font-bold text-eco-800 uppercase">Total Nasabah</p>
+                                <p class="text-lg sm:text-xl font-extrabold text-eco-900 mt-1">${nasabahList.length} Orang</p>
+                            </div>
+                            <div class="p-3.5 bg-emerald-50 rounded-xl border border-emerald-200">
+                                <p class="text-[10px] sm:text-[11px] font-bold text-emerald-800 uppercase">Total Sampah Terkumpul</p>
+                                <p class="text-lg sm:text-xl font-extrabold text-emerald-900 mt-1">${nasabahList.reduce((a,b)=>a+(b.totalWaste||0),0).toFixed(1)} Kg</p>
+                            </div>
+                            <div class="p-3.5 bg-amber-50 rounded-xl border border-amber-200">
+                                <p class="text-[10px] sm:text-[11px] font-bold text-amber-800 uppercase">Total Simpanan Saldo</p>
+                                <p class="text-lg sm:text-xl font-extrabold text-amber-900 mt-1">Rp ${nasabahList.reduce((a,b)=>a+(b.balance||0),0).toLocaleString('id-ID')}</p>
+                            </div>
+                        </div>
+
+                        <!-- Table Transaksi -->
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-xs sm:text-sm mb-3">Draf Transaksi & Setoran Sampah</h3>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse text-[11px] sm:text-xs">
+                                    <thead>
+                                        <tr class="bg-slate-100 border-b border-slate-300 text-slate-700 font-semibold">
+                                            <th class="p-2 sm:p-2.5">ID</th>
+                                            <th class="p-2 sm:p-2.5">Waktu</th>
+                                            <th class="p-2 sm:p-2.5">Nama Nasabah</th>
+                                            <th class="p-2 sm:p-2.5">Jenis</th>
+                                            <th class="p-2 sm:p-2.5 text-right">Nominal</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-200">
+                                        ${transactions.map(t => `
+                                            <tr>
+                                                <td class="p-2 sm:p-2.5 font-bold">${t.id}</td>
+                                                <td class="p-2 sm:p-2.5 text-slate-600">${t.date}</td>
+                                                <td class="p-2 sm:p-2.5 font-medium">${t.nasabahName}</td>
+                                                <td class="p-2 sm:p-2.5">${t.type} (${t.category})</td>
+                                                <td class="p-2 sm:p-2.5 text-right font-bold">Rp ${t.total.toLocaleString('id-ID')}</td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Signature Section -->
+                        <div class="pt-8 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 text-xs text-slate-700">
+                            <div>
+                                <p>Mengetahui,</p>
+                                <p class="font-bold">Ketua ORW 1 Kel. Bara-baraya Selatan</p>
+                                <div class="h-16 flex items-center">
+                                    ${appSettings.signatureUrl ? `<img src="${appSettings.signatureUrl}" class="h-12 sm:h-14 object-contain">` : '<span class="italic text-slate-400">(Tanda Tangan Digital ORW 1)</span>'}
+                                </div>
+                                <p class="font-bold underline mt-1">H. Muh. Yusran, S.Sos</p>
+                            </div>
+                            <div class="text-left sm:text-right">
+                                <p>Makassar, ${new Date().toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'})}</p>
+                                <p class="font-bold">Pengelola Bank Sampah</p>
+                                <div class="h-16 flex items-center sm:justify-end">
+                                    ${appSettings.adminSignatureUrl ? `<img src="${appSettings.adminSignatureUrl}" class="h-12 sm:h-14 object-contain">` : '<span class="italic text-slate-400">(Tanda Tangan Digital Pengelola)</span>'}
+                                </div>
+                                <p class="font-bold underline mt-1">Dra. Hj. Nurhayati</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function downloadPDF() {
+            const element = document.getElementById('pdfReportContent');
+            const opt = {
+                margin:       10,
+                filename:     'Laporan_Bank_Sampah_Sukses_Jaya_Mandiri.pdf',
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2 },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+            html2pdf().from(element).set(opt).save();
+        }
+
+        function handleReportSigUpload(input, type = 'orw') {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    if (type === 'admin') {
+                        appSettings.adminSignatureUrl = e.target.result;
+                    } else {
+                        appSettings.signatureUrl = e.target.result;
+                    }
+                    saveData();
+                    showCustomModal('Berhasil', `Tanda tangan digital ${type === 'admin' ? 'Pengelola Bank Sampah' : 'Ketua ORW 1'} berhasil diperbarui pada laporan!`, 'success');
+                    navigate('laporan');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function renderNasabahDashboard(container) {
+            const myNasabah = nasabahList.find(n => n.username === currentUser.username) || { balance: 0, totalWaste: 0 };
+            const myTrx = transactions.filter(t => t.nasabahId === myNasabah.id);
+
+            container.innerHTML = `
+                <div class="space-y-6 max-w-5xl mx-auto">
+                    <div class="bg-gradient-to-r from-eco-700 to-emerald-800 rounded-2xl p-5 sm:p-6 text-white shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div>
+                            <span class="bg-eco-500/40 text-eco-100 text-xs font-semibold px-3 py-1 rounded-full border border-eco-400/30">Dashboard Nasabah</span>
+                            <h1 class="text-xl sm:text-2xl font-bold mt-2">Selamat Datang, ${currentUser.name}</h1>
+                            <p class="text-xs text-eco-100 mt-1"><i class="fa-solid fa-house mr-1"></i> ${myNasabah.address || 'ORW 1 Kel. Bara-baraya Selatan'}</p>
+                        </div>
+                        <div class="bg-white/10 p-4 rounded-xl backdrop-blur-sm border border-white/20 text-left sm:text-right w-full sm:w-auto">
+                            <p class="text-xs text-eco-200">Saldo Tabungan Anda</p>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-white">Rp ${(myNasabah.balance || 0).toLocaleString('id-ID')}</h2>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-xs border border-slate-200 flex items-center space-x-4">
+                            <div class="w-12 h-12 rounded-xl bg-eco-100 text-eco-700 flex items-center justify-center text-xl font-bold shrink-0">
+                                <i class="fa-solid fa-scale-balanced"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-medium text-slate-500 uppercase">Total Sampah Disetor</p>
+                                <h3 class="text-xl sm:text-2xl font-bold text-slate-800">${myNasabah.totalWaste || 0} Kg</h3>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-xs border border-slate-200 flex items-center space-x-4">
+                            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl font-bold shrink-0">
+                                <i class="fa-solid fa-receipt"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-medium text-slate-500 uppercase">Total Transaksi Anda</p>
+                                <h3 class="text-xl sm:text-2xl font-bold text-slate-800">${myTrx.length} Trx</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-xs border border-slate-200">
+                        <h3 class="font-bold text-slate-800 mb-4 text-sm sm:text-base">Riwayat Setoran & Transaksi Anda</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="border-b border-slate-200 text-slate-400 font-semibold text-[11px] sm:text-xs">
+                                        <th class="py-2.5 px-3">ID / Tanggal</th>
+                                        <th class="py-2.5 px-3">Tipe</th>
+                                        <th class="py-2.5 px-3">Keterangan</th>
+                                        <th class="py-2.5 px-3 text-right">Nominal</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    ${myTrx.length === 0 ? `<tr><td colspan="4" class="text-center py-6 text-slate-400 text-xs">Belum ada riwayat transaksi.</td></tr>` : myTrx.map(t => `
+                                        <tr class="hover:bg-slate-50">
+                                            <td class="py-3 px-3">
+                                                <p class="font-bold text-slate-800">${t.id}</p>
+                                                <p class="text-[10px] sm:text-[11px] text-slate-400">${t.date}</p>
+                                            </td>
+                                            <td class="py-3 px-3"><span class="px-2 py-0.5 text-[10px] sm:text-xs font-semibold rounded-full ${t.type === 'Setoran' ? 'bg-eco-100 text-eco-800' : 'bg-amber-100 text-amber-800'}">${t.type}</span></td>
+                                            <td class="py-3 px-3 text-slate-600 text-xs">${t.category} ${t.weight > 0 ? `(${t.weight} Kg)` : ''}</td>
+                                            <td class="py-3 px-3 text-right font-bold ${t.type === 'Setoran' ? 'text-eco-600' : 'text-rose-600'}">${t.type === 'Setoran' ? '+' : '-'}Rp ${t.total.toLocaleString('id-ID')}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderNasabahSetoran(container) {
+            renderNasabahDashboard(container);
+        }
+
+        function renderNasabahTarik(container) {
+            const myNasabah = nasabahList.find(n => n.username === currentUser.username) || { balance: 0 };
+            container.innerHTML = `
+                <div class="max-w-xl mx-auto space-y-6">
+                    <div class="bg-white p-4 sm:p-6 rounded-2xl shadow-xs border border-slate-200 space-y-4">
+                        <div class="flex items-center space-x-3 pb-4 border-b border-slate-100">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold shrink-0">
+                                <i class="fa-solid fa-wallet"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-base sm:text-lg font-bold text-slate-800">Pengajuan Penarikan Saldo (Tarik Tunai)</h2>
+                                <p class="text-xs text-slate-500">Saldo aktif Anda: <span class="font-bold text-eco-700">Rp ${myNasabah.balance.toLocaleString('id-ID')}</span></p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Jumlah Penarikan (Rp)</label>
+                                <input type="number" id="tarikNominal" placeholder="Contoh: 50000" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-eco-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan / Keperluan</label>
+                                <input type="text" id="tarikKet" placeholder="Contoh: Tunai / Transfer" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-eco-500">
+                            </div>
+                            <button onclick="playUIClick(); submitTarikSaldo()" class="w-full bg-eco-600 hover:bg-eco-700 text-white py-3 rounded-xl font-semibold text-sm shadow transition btn-click-effect">Ajukan Penarikan</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function submitTarikSaldo() {
+            const nominal = parseFloat(document.getElementById('tarikNominal').value) || 0;
+            const ket = document.getElementById('tarikKet').value.trim();
+            const myNasabah = nasabahList.find(n => n.username === currentUser.username);
+
+            if (nominal <= 0 || !ket) {
+                showCustomModal('Peringatan', 'Harap masukkan nominal dan keterangan penarikan dengan benar!', 'error');
+                return;
+            }
+
+            if (nominal > myNasabah.balance) {
+                showCustomModal('Peringatan', 'Saldo Anda tidak mencukupi untuk penarikan tersebut!', 'error');
+                return;
+            }
+
+            myNasabah.balance -= nominal;
+            transactions.unshift({
+                id: 'TRX-' + (100 + transactions.length + 1),
+                date: new Date().toISOString().slice(0, 16).replace('T', ' '),
+                nasabahId: myNasabah.id,
+                nasabahName: myNasabah.name,
+                type: 'Penarikan',
+                category: ket,
+                weight: 0,
+                pricePerKg: 0,
+                total: nominal,
+                status: 'Selesai'
+            });
+
+            saveData();
+            showCustomModal('Berhasil', `Pengajuan penarikan dana sebesar Rp ${nominal.toLocaleString('id-ID')} berhasil diproses!`, 'success');
+            navigate('dashboard');
+        }
+
+        function renderStrukturOrganisasi(container) {
+            const pembina = orgStructure.filter(o => o.level.toLowerCase().includes('pembina') || o.level.toLowerCase().includes('penanggung jawab'));
+            const direktur = orgStructure.filter(o => o.level.toLowerCase().includes('direktur') || o.level.toLowerCase().includes('ketua bank sampah'));
+            const sekben = orgStructure.filter(o => o.level.toLowerCase().includes('sekretaris') || o.level.toLowerCase().includes('bendahara'));
+            const seksi = orgStructure.filter(o => !pembina.includes(o) && !direktur.includes(o) && !sekben.includes(o));
+
+            container.innerHTML = `
+                <div class="space-y-6 max-w-5xl mx-auto pb-10">
+                    <!-- Header Card -->
+                    <div class="bg-gradient-to-r from-eco-700 via-eco-600 to-emerald-800 p-5 sm:p-6 rounded-2xl shadow-md text-white relative overflow-hidden">
+                        <div class="absolute -right-12 -bottom-12 w-36 h-36 bg-white/10 rounded-full blur-xl pointer-events-none"></div>
+                        <div class="relative z-10 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <div>
+                                <span class="bg-white/20 text-eco-100 text-[11px] font-bold px-3 py-0.5 rounded-full uppercase tracking-wider border border-white/20 inline-block mb-2">Struktur Kepengurusan Resmi</span>
+                                <h2 class="text-lg sm:text-2xl font-black tracking-tight">BAGAN STRUKTUR ORGANISASI</h2>
+                                <p class="text-xs font-semibold text-eco-100 mt-0.5">${appSettings.companyName}</p>
+                                <p class="text-[11px] text-eco-200 mt-0.5"><i class="fa-solid fa-location-dot mr-1"></i> ${appSettings.location}</p>
+                            </div>
+                            <div class="w-12 h-12 rounded-xl bg-white/15 border border-white/30 flex items-center justify-center text-2xl text-eco-100 shadow-inner shrink-0">
+                                <i class="fa-solid fa-sitemap"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ORGANIZATIONAL CHART TREE WITH AMPLE SPACING -->
+                    <div class="bg-white p-4 sm:p-10 rounded-2xl shadow-md border border-slate-200/80 relative">
+                        <div class="flex flex-col items-center space-y-6 py-2">
+                            
+                            <!-- TIER 1: PEMBINA & PENANGGUNG JAWAB -->
+                            <div class="w-full flex flex-wrap justify-center gap-6 mt-2">
+                                ${pembina.map(item => renderOrgCardClean(item, 'fa-shield-halved', 'bg-emerald-700')).join('')}
+                            </div>
+
+                            ${pembina.length > 0 ? `
+                                <div class="flex flex-col items-center my-2">
+                                    <div class="w-0.5 h-6 bg-eco-400"></div>
+                                    <div class="w-2 h-2 rounded-full bg-eco-600 shadow-xs"></div>
+                                    <div class="w-0.5 h-6 bg-eco-400"></div>
+                                </div>
+                            ` : ''}
+
+                            <!-- TIER 2: DIREKTUR / KETUA BANK SAMPAH -->
+                            <div class="w-full flex flex-wrap justify-center gap-6">
+                                ${direktur.map(item => renderOrgCardClean(item, 'fa-user-tie', 'bg-eco-600')).join('')}
+                            </div>
+
+                            ${direktur.length > 0 ? `
+                                <div class="flex flex-col items-center my-2">
+                                    <div class="w-0.5 h-6 bg-eco-400"></div>
+                                    <div class="w-2 h-2 rounded-full bg-eco-600 shadow-xs"></div>
+                                    <div class="w-0.5 h-6 bg-eco-400"></div>
+                                </div>
+                            ` : ''}
+
+                            <!-- TIER 3: SEKRETARIS & BENDAHARA -->
+                            <div class="w-full flex flex-wrap justify-center gap-6">
+                                ${sekben.map(item => renderOrgCardClean(item, 'fa-file-signature', 'bg-teal-600')).join('')}
+                            </div>
+
+                            ${sekben.length > 0 && seksi.length > 0 ? `
+                                <div class="flex flex-col items-center my-2">
+                                    <div class="w-0.5 h-6 bg-eco-400"></div>
+                                    <div class="w-2 h-2 rounded-full bg-eco-600 shadow-xs"></div>
+                                    <div class="w-0.5 h-6 bg-eco-400"></div>
+                                </div>
+                            ` : ''}
+
+                            <!-- TIER 4: SEKSI-SEKSI (SEJAJAR 3 KOLOM DENGAN JARAK AMAN) -->
+                            <div class="w-full grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 pt-3 pb-2 max-w-5xl mx-auto px-2">
+                                ${seksi.map(item => renderOrgCardClean(item, 'fa-users-gear', 'bg-emerald-600')).join('')}
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderOrgCardClean(item, iconClass = 'fa-user', badgeColor = 'bg-eco-600') {
+            return `
+                <div class="bg-white pt-8 pb-4 px-4 rounded-xl shadow-xs hover:shadow-md border border-eco-200 hover:border-eco-500 w-full text-center relative transition-all duration-200 group flex flex-col justify-between h-full min-h-[125px] my-4">
+                    <div>
+                        <span class="absolute -top-3.5 left-1/2 transform -translate-x-1/2 ${badgeColor} text-white text-[10px] font-bold px-3.5 py-1 rounded-full uppercase tracking-wider shadow-xs whitespace-nowrap flex items-center space-x-1 border border-white/20 z-10">
+                            <i class="fa-solid ${iconClass}"></i>
+                            <span>${item.level}</span>
+                        </span>
+                        <div class="mt-2">
+                            <h4 class="font-bold text-slate-900 text-xs sm:text-sm leading-snug group-hover:text-eco-700 transition">${item.title}</h4>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <p class="text-[11px] text-slate-500 font-medium px-2.5 py-1.5 bg-slate-50 rounded-md inline-block border border-slate-100 w-full">${item.name}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderKelolaStruktur(container) {
+            container.innerHTML = `
+                <div class="space-y-6 max-w-5xl mx-auto pb-10">
+                    <div class="bg-white p-4 sm:p-6 rounded-2xl shadow-xs border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-bold text-slate-800">Kelola Struktur Organisasi</h2>
+                            <p class="text-xs text-slate-500 mt-0.5">Tambah, edit, atau hapus posisi pengurus bank sampah secara manual</p>
+                        </div>
+                        <button onclick="playUIClick(); openOrgModal()" class="bg-eco-600 hover:bg-eco-700 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold shadow transition flex items-center space-x-2 shrink-0 btn-click-effect">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Tambah Jabatan / Pengurus</span>
+                        </button>
+                    </div>
+
+                    <div class="bg-white p-4 sm:p-6 rounded-2xl shadow-xs border border-slate-200">
+                        <h3 class="font-bold text-slate-800 text-sm sm:text-base mb-4 flex items-center"><i class="fa-solid fa-list-ul mr-2 text-eco-600"></i>Daftar Rinci Pengurus</h3>
+                        <div class="space-y-3">
+                            ${orgStructure.map((item, index) => `
+                                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+                                    <div class="flex items-center space-x-3 w-full sm:w-auto">
+                                        <div class="w-8 h-8 rounded-lg bg-eco-100 text-eco-700 flex items-center justify-center font-bold text-xs shrink-0">
+                                            #${index + 1}
+                                        </div>
+                                        <div>
+                                            <p class="text-[10px] uppercase tracking-widest text-eco-600 font-bold">${item.level}</p>
+                                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm">${item.title}</h4>
+                                            <p class="text-[11px] sm:text-xs text-slate-500">${item.name}</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center space-x-2 w-full sm:w-auto justify-end">
+                                        <button onclick="playUIClick(); openOrgModal('${item.id}')" class="bg-white hover:bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg text-xs font-semibold transition border border-slate-300 flex items-center space-x-1 btn-click-effect">
+                                            <i class="fa-solid fa-pen"></i><span>Edit</span>
+                                        </button>
+                                        <button onclick="playUIClick(); deleteOrgItem('${item.id}')" class="bg-rose-50 hover:bg-rose-100 text-rose-600 px-3 py-1.5 rounded-lg text-xs font-semibold transition border border-rose-200 flex items-center space-x-1 btn-click-effect">
+                                            <i class="fa-solid fa-trash"></i><span>Hapus</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openOrgModal(id = null) {
+            let item = { id: '', level: '', title: '', name: '' };
+            if (id) {
+                const found = orgStructure.find(o => o.id === id);
+                if (found) item = found;
+            }
+
+            const bodyHtml = `
+                <div class="space-y-3">
+                    <input type="hidden" id="orgId" value="${item.id}">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Posisi / Jabatan (Level)</label>
+                        <input type="text" id="orgLevel" value="${item.level}" placeholder="Contoh: Sekretaris / Seksi Pengumpulan" class="w-full p-2.5 border border-slate-300 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap & Gelar</label>
+                        <input type="text" id="orgTitle" value="${item.title}" placeholder="Contoh: Andi Mawar, S.Pd" class="w-full p-2.5 border border-slate-300 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan / Tugas</label>
+                        <input type="text" id="orgName" value="${item.name}" placeholder="Contoh: Administrasi & Pencatatan" class="w-full p-2.5 border border-slate-300 rounded-lg text-sm">
+                    </div>
+                    <button onclick="playUIClick(); saveOrgItem()" class="w-full bg-eco-600 hover:bg-eco-700 text-white py-3 rounded-xl font-semibold text-sm mt-4 shadow transition btn-click-effect">Simpan Perubahan Struktur</button>
+                </div>
+            `;
+            showCustomModal(id ? 'Edit Jabatan Pengurus' : 'Tambah Jabatan Pengurus', bodyHtml, 'form');
+        }
+
+        function saveOrgItem() {
+            const id = document.getElementById('orgId').value;
+            const level = document.getElementById('orgLevel').value.trim();
+            const title = document.getElementById('orgTitle').value.trim();
+            const name = document.getElementById('orgName').value.trim();
+
+            if (!level || !title || !name) {
+                alert('Semua kolom wajib diisi!');
+                return;
+            }
+
+            if (id) {
+                const index = orgStructure.findIndex(o => o.id === id);
+                if (index !== -1) {
+                    orgStructure[index] = { id, level, title, name };
+                }
+            } else {
+                const newId = 'ORG-' + Date.now();
+                orgStructure.push({ id: newId, level, title, name });
+            }
+
+            saveData();
+            closeModal();
+            navigate('struktur');
+        }
+
+        function deleteOrgItem(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus posisi ini dari struktur organisasi?')) {
+                orgStructure = orgStructure.filter(o => o.id !== id);
+                saveData();
+                navigate('struktur');
+            }
+        }
+
+        function renderPengaturanAdmin(container) {
+            container.innerHTML = `
+                <div class="max-w-xl mx-auto space-y-6">
+                    <div class="bg-white p-4 sm:p-6 rounded-2xl shadow-xs border border-slate-200 space-y-5">
+                        <div class="flex items-center space-x-3 pb-4 border-b border-slate-100">
+                            <div class="w-10 h-10 rounded-xl bg-eco-100 text-eco-700 flex items-center justify-center font-bold shrink-0">
+                                <i class="fa-solid fa-gears"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-base sm:text-lg font-bold text-slate-800">Pengaturan Perusahaan & Sistem</h2>
+                                <p class="text-xs text-slate-500">Kustomisasi identitas bank sampah, upload logo & TTD digital offline, dan password</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Perusahaan / Bank Sampah</label>
+                                <input type="text" id="settingCompanyName" value="${appSettings.companyName}" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Lokasi / Alamat</label>
+                                <input type="text" id="settingLocation" value="${appSettings.location}" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Upload Logo Perusahaan (Offline / File Gambar)</label>
+                                <input type="file" id="settingLogoFile" accept="image/*" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-xs file:mr-4 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-eco-50 file:text-eco-700 hover:file:bg-eco-100">
+                                ${appSettings.logoUrl ? `<div class="mt-2 flex items-center space-x-2"><img src="${appSettings.logoUrl}" class="h-10 object-contain border border-slate-200 rounded p-1 bg-white"><span class="text-xs text-slate-500">Logo saat ini tersimpan</span></div>` : ''}
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Upload Tanda Tangan Digital Ketua ORW 1</label>
+                                <input type="file" id="settingSigFile" accept="image/*" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-xs file:mr-4 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-eco-50 file:text-eco-700 hover:file:bg-eco-100">
+                                ${appSettings.signatureUrl ? `<div class="mt-2 flex items-center space-x-2"><img src="${appSettings.signatureUrl}" class="h-10 object-contain border border-slate-200 rounded p-1 bg-white"><span class="text-xs text-slate-500">TTD Ketua ORW 1 tersimpan</span></div>` : ''}
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Upload Tanda Tangan Digital Pengelola Bank Sampah</label>
+                                <input type="file" id="settingAdminSigFile" accept="image/*" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-xs file:mr-4 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-eco-50 file:text-eco-700 hover:file:bg-eco-100">
+                                ${appSettings.adminSignatureUrl ? `<div class="mt-2 flex items-center space-x-2"><img src="${appSettings.adminSignatureUrl}" class="h-10 object-contain border border-slate-200 rounded p-1 bg-white"><span class="text-xs text-slate-500">TTD Pengelola tersimpan</span></div>` : ''}
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Ganti Password Admin</label>
+                                <div class="relative">
+                                    <input type="password" id="settingAdminPass" value="${appSettings.adminPass}" class="w-full p-2.5 pr-10 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-eco-500">
+                                    <button type="button" onclick="playUIClick(); togglePasswordVisibility('settingAdminPass', 'adminSettingEyeIcon')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-eco-700 focus:outline-none">
+                                        <i id="adminSettingEyeIcon" class="fa-solid fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <button onclick="playUIClick(); saveAppSettings()" class="w-full bg-eco-600 hover:bg-eco-700 text-white py-3 rounded-xl font-semibold text-sm shadow transition btn-click-effect">Simpan Perubahan Pengaturan</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderPengaturanNasabah(container) {
+            container.innerHTML = `
+                <div class="max-w-md mx-auto space-y-6">
+                    <div class="bg-white p-4 sm:p-6 rounded-2xl shadow-xs border border-slate-200 space-y-4">
+                        <div class="flex items-center space-x-3 pb-4 border-b border-slate-100">
+                            <div class="w-10 h-10 rounded-xl bg-eco-100 text-eco-700 flex items-center justify-center font-bold shrink-0">
+                                <i class="fa-solid fa-key"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-base sm:text-lg font-bold text-slate-800">Ganti Kata Sandi Akun</h2>
+                                <p class="text-xs text-slate-500">Perbarui sandi login untuk keamanan akun Anda</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Kata Sandi Baru</label>
+                                <div class="relative">
+                                    <input type="password" id="nasabahNewPass" placeholder="••••••••" class="w-full p-2.5 pr-10 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-eco-500">
+                                    <button type="button" onclick="playUIClick(); togglePasswordVisibility('nasabahNewPass', 'nasabahSettingEyeIcon')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-eco-700 focus:outline-none">
+                                        <i id="nasabahSettingEyeIcon" class="fa-solid fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <button onclick="playUIClick(); saveNasabahPassword()" class="w-full bg-eco-600 hover:bg-eco-700 text-white py-3 rounded-xl font-semibold text-sm shadow transition btn-click-effect">Simpan Kata Sandi Baru</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function saveAppSettings() {
+            const companyName = document.getElementById('settingCompanyName').value.trim();
+            const location = document.getElementById('settingLocation').value.trim();
+            const adminPass = document.getElementById('settingAdminPass').value.trim();
+
+            appSettings.companyName = companyName;
+            appSettings.location = location;
+            appSettings.adminPass = adminPass;
+
+            const logoFile = document.getElementById('settingLogoFile').files[0];
+            const sigFile = document.getElementById('settingSigFile').files[0];
+            const adminSigFile = document.getElementById('settingAdminSigFile').files[0];
+
+            let totalFiles = (logoFile ? 1 : 0) + (sigFile ? 1 : 0) + (adminSigFile ? 1 : 0);
+            let processedFiles = 0;
+
+            function finalizeSave() {
+                if (processedFiles === totalFiles) {
+                    saveData();
+                    showCustomModal('Berhasil', 'Pengaturan perusahaan berhasil diperbarui!', 'success');
+                    startAppSession();
+                }
+            }
+
+            if (totalFiles === 0) {
+                saveData();
+                showCustomModal('Berhasil', 'Pengaturan perusahaan berhasil diperbarui!', 'success');
+                startAppSession();
+                return;
+            }
+
+            if (logoFile) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    appSettings.logoUrl = e.target.result;
+                    processedFiles++;
+                    finalizeSave();
+                };
+                reader.readAsDataURL(logoFile);
+            }
+
+            if (sigFile) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    appSettings.signatureUrl = e.target.result;
+                    processedFiles++;
+                    finalizeSave();
+                };
+                reader.readAsDataURL(sigFile);
+            }
+
+            if (adminSigFile) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    appSettings.adminSignatureUrl = e.target.result;
+                    processedFiles++;
+                    finalizeSave();
+                };
+                reader.readAsDataURL(adminSigFile);
+            }
+        }
+
+        function saveNasabahPassword() {
+            const newPass = document.getElementById('nasabahNewPass').value.trim();
+            if (!newPass) {
+                showCustomModal('Peringatan', 'Kata sandi baru tidak boleh kosong!', 'error');
+                return;
+            }
+
+            const myNasabah = nasabahList.find(n => n.username === currentUser.username);
+            myNasabah.password = newPass;
+            saveData();
+            showCustomModal('Berhasil', 'Kata sandi Anda berhasil diperbarui!', 'success');
+        }
+
+        function showCustomModal(title, message, type = 'info') {
+            const modal = document.getElementById('customModal');
+            document.getElementById('modalTitle').innerText = title;
+            const body = document.getElementById('modalBody');
+
+            if (type === 'form') {
+                body.innerHTML = message;
+            } else {
+                body.innerHTML = `<p class="text-sm text-slate-700 leading-relaxed">${message}</p>`;
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('customModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
